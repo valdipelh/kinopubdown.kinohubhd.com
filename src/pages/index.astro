@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import StatusCard from '../components/StatusCard.astro';
+import OutageChart from '../components/OutageChart.astro';
+import CityReports from '../components/CityReports.astro';
+import ReportForm from '../components/ReportForm.astro';
+import Forum from '../components/Forum.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+	<SEOHead 
+		title="KinoPub Status - Мониторинг статуса kino.pub | Сбои и проблемы в реальном времени"
+		description="Отслеживайте статус работы kino.pub в режиме реального времени. Информация о сбоях, проблемах с доступом, статистика по городам. Форум пользователей и отчеты о неполадках."
+		keywords="kino.pub, кинопаб, статус, сбои, не работает, ошибка 502, мониторинг, проблемы, доступность, онлайн кинотеатр, форум"
+		canonical="https://kinopubdown.ru/"
+	/>
+	<Header />
+	
+	<main class="main" role="main">
+		<div class="container">
+			<!-- Breadcrumb Navigation -->
+			<nav aria-label="Навигация по сайту" class="breadcrumb">
+				<ol itemscope itemtype="https://schema.org/BreadcrumbList">
+					<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+						<a itemprop="item" href="/">
+							<span itemprop="name">Главная</span>
+						</a>
+						<meta itemprop="position" content="1" />
+					</li>
+				</ol>
+			</nav>
+			
+			<StatusCard status="offline" responseTime="1.193" />
+			
+			<div class="grid grid-2">
+				<OutageChart />
+				<CityReports />
+			</div>
+			
+			<ReportForm />
+			<Forum />
+		</div>
+	</main>
+	
+	<Footer />
+</Layout>
+
+<style>
+	.main {
+		padding: 40px 0;
+		min-height: 80vh;
+	}
+	
+	.breadcrumb {
+		margin-bottom: 20px;
+	}
+	
+	.breadcrumb ol {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		font-size: 14px;
+		color: rgba(255, 255, 255, 0.7);
+	}
+	
+	.breadcrumb a {
+		color: rgba(255, 255, 255, 0.8);
+		text-decoration: none;
+	}
+	
+	.breadcrumb a:hover {
+		color: white;
+	}
+
+	@media (max-width: 768px) {
+		.main {
+			padding: 20px 0;
+		}
+	}
+</style>

@@ -1,0 +1,300 @@
+---
+
+---
+
+<div class="forum card" id="forum" itemscope itemtype="https://schema.org/DiscussionForumPosting">
+	<div class="forum-header">
+		<h2 itemprop="name">Форум пользователей</h2>
+		<p itemprop="description">Делитесь опытом и обсуждайте проблемы с другими пользователями</p>
+	</div>
+	
+	<div class="comment-form">
+		<form class="add-comment-form">
+			<div class="form-row">
+				<input type="text" placeholder="Ваше имя..." class="name-input" required>
+				<button type="submit" class="btn">Добавить</button>
+			</div>
+			<textarea placeholder="Введите текст комментария..." rows="3" class="comment-input" required></textarea>
+		</form>
+	</div>
+	
+	<div class="comments-list">
+		<div class="comment" itemscope itemtype="https://schema.org/Comment">
+			<div class="comment-meta">
+				<strong itemprop="author">ира</strong>
+				<span class="comment-time" itemprop="dateCreated">13 часов назад</span>
+				<span class="comment-date"># 12 сентября 2025</span>
+			</div>
+			<div class="comment-text" itemprop="text">москва, не работает уже больше недели :( ошибка авторизации</div>
+			<div class="comment-actions">
+				<button class="vote-btn">👍 0</button>
+				<button class="vote-btn">👎 -</button>
+			</div>
+		</div>
+		
+		<div class="comment">
+			<div class="comment-meta">
+				<strong>Гость</strong>
+				<span class="comment-time">2 дня назад</span>
+				<span class="comment-date"># 11 сентября 2025</span>
+			</div>
+			<div class="comment-text">
+				<div class="rating">★ ☆ ☆ ☆ ☆</div>
+				Не работает уже две недели! Никакой поддержки…чтобы описать и объяснить ситуацию…
+			</div>
+			<div class="comment-actions">
+				<button class="vote-btn">👍 0</button>
+				<button class="vote-btn">👎 -</button>
+			</div>
+		</div>
+		
+		<div class="comment">
+			<div class="comment-meta">
+				<strong>Колбастер</strong>
+				<span class="comment-time">4 дня назад</span>
+				<span class="comment-date"># 9 сентября 2025</span>
+			</div>
+			<div class="comment-text">
+				Не работает полторы недели на android tv и android, в поддержке ответили "С нормальным впн такого быть не может" )
+				<br><br>
+				Я, конечно, улыбнулся, думал мб я один такой, а нет, оказывается просто админы, что-то не хотят помогать и говорить правду.
+			</div>
+			<div class="comment-actions">
+				<button class="vote-btn">👍 2</button>
+				<button class="vote-btn">👎 -</button>
+			</div>
+		</div>
+		
+		<div class="comment">
+			<div class="comment-meta">
+				<strong>Сергей</strong>
+				<span class="comment-time">9 дней назад</span>
+				<span class="comment-date"># 4 сентября 2025</span>
+			</div>
+			<div class="comment-text">Админы кинпаба, ответьте пожалуйста - вы сервис восстановите? Или сообщите, как можно вернуть деньги за неиспользованную подписку.</div>
+			<div class="comment-actions">
+				<button class="vote-btn">👍 5</button>
+				<button class="vote-btn">👎 -</button>
+			</div>
+		</div>
+		
+		<div class="comment featured">
+			<div class="comment-meta">
+				<strong>TS</strong>
+				<span class="comment-time">13 дней назад</span>
+				<span class="comment-date"># 30 августа 2025</span>
+			</div>
+			<div class="comment-text">Похоже кинопаб хакнули, вместо всех сериалов - Грузовичок Лёва 😄</div>
+			<div class="comment-actions">
+				<button class="vote-btn">👍 19</button>
+				<button class="vote-btn">👎 -</button>
+			</div>
+		</div>
+	</div>
+	
+	<div class="load-more">
+		<button class="btn btn-secondary">Загрузить больше комментариев</button>
+	</div>
+</div>
+
+<script>
+	// Добавление комментария
+	document.querySelector('.add-comment-form').addEventListener('submit', function(e) {
+		e.preventDefault();
+		
+		const nameInput = this.querySelector('.name-input');
+		const commentInput = this.querySelector('.comment-input');
+		const commentsList = document.querySelector('.comments-list');
+		
+		if (nameInput.value.trim() && commentInput.value.trim()) {
+			const newComment = document.createElement('div');
+			newComment.className = 'comment new-comment';
+			newComment.innerHTML = `
+				<div class="comment-meta">
+					<strong>${nameInput.value}</strong>
+					<span class="comment-time">только что</span>
+					<span class="comment-date"># сегодня</span>
+				</div>
+				<div class="comment-text">${commentInput.value}</div>
+				<div class="comment-actions">
+					<button class="vote-btn">👍 0</button>
+					<button class="vote-btn">👎 -</button>
+				</div>
+			`;
+			
+			commentsList.insertBefore(newComment, commentsList.firstChild);
+			
+			// Очистка формы
+			nameInput.value = '';
+			commentInput.value = '';
+			
+			// Плавное появление
+			setTimeout(() => {
+				newComment.classList.add('visible');
+			}, 100);
+		}
+	});
+</script>
+
+<style>
+	.forum-header {
+		text-align: center;
+		margin-bottom: 24px;
+	}
+
+	.forum-header h3 {
+		font-size: 20px;
+		font-weight: 600;
+		color: #1F2937;
+		margin-bottom: 8px;
+	}
+	
+	.forum-header h2 {
+		font-size: 20px;
+		font-weight: 600;
+		color: #1F2937;
+		margin-bottom: 8px;
+	}
+
+	.forum-header p {
+		color: #6B7280;
+		font-size: 14px;
+	}
+
+	.comment-form {
+		margin-bottom: 32px;
+		padding: 20px;
+		background: rgba(102, 126, 234, 0.05);
+		border: 1px solid rgba(102, 126, 234, 0.1);
+		border-radius: 12px;
+	}
+
+	.form-row {
+		display: flex;
+		gap: 12px;
+		margin-bottom: 12px;
+	}
+
+	.name-input {
+		flex: 1;
+		padding: 10px 14px;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		border-radius: 6px;
+		font-size: 14px;
+	}
+
+	.comment-input {
+		width: 100%;
+		padding: 12px 14px;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		border-radius: 6px;
+		font-size: 14px;
+		font-family: inherit;
+		resize: vertical;
+	}
+
+	.comments-list {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-bottom: 24px;
+	}
+
+	.comment {
+		padding: 16px;
+		background: rgba(255, 255, 255, 0.6);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		border-left: 3px solid #E5E7EB;
+		border-radius: 8px;
+		transition: all 0.3s ease;
+	}
+
+	.comment:hover {
+		background: rgba(255, 255, 255, 0.8);
+		border-left-color: #667eea;
+		transform: translateX(2px);
+	}
+
+	.comment.featured {
+		border-left-color: #F59E0B;
+		background: rgba(245, 158, 11, 0.05);
+	}
+
+	.comment.new-comment {
+		opacity: 0;
+		transform: translateY(-10px);
+		transition: all 0.5s ease;
+	}
+
+	.comment.new-comment.visible {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.comment-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 8px;
+		font-size: 12px;
+	}
+
+	.comment-meta strong {
+		color: #1F2937;
+		font-size: 14px;
+	}
+
+	.comment-time {
+		color: #6B7280;
+	}
+
+	.comment-date {
+		color: #9CA3AF;
+	}
+
+	.comment-text {
+		line-height: 1.6;
+		color: #374151;
+		margin-bottom: 12px;
+	}
+
+	.rating {
+		color: #F59E0B;
+		margin-bottom: 8px;
+		font-size: 16px;
+	}
+
+	.comment-actions {
+		display: flex;
+		gap: 8px;
+	}
+
+	.vote-btn {
+		padding: 4px 8px;
+		background: none;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		border-radius: 4px;
+		font-size: 12px;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.vote-btn:hover {
+		background: rgba(102, 126, 234, 0.1);
+		border-color: #667eea;
+	}
+
+	.load-more {
+		text-align: center;
+	}
+
+	@media (max-width: 768px) {
+		.form-row {
+			flex-direction: column;
+		}
+		
+		.comment {
+			padding: 12px;
+		}
+	}
+</style>

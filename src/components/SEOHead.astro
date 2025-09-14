@@ -1,0 +1,59 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "KinoPub Status - Мониторинг статуса kino.pub",
+  description = "Отслеживайте статус работы kino.pub в режиме реального времени. Информация о сбоях, проблемах с доступом, статистика по городам.",
+  keywords = "kino.pub, кинопаб, статус, сбои, не работает, ошибка 502, мониторинг, проблемы",
+  canonical = "https://kinopubdown.ru/",
+  ogImage = "https://kinopubdown.ru/og-image.jpg",
+  noindex = false
+} = Astro.props;
+---
+
+<!-- SEO Meta Tags -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:url" content={canonical} />
+
+<!-- Twitter -->
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Breadcrumb Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://kinopubdown.ru/"
+    },
+    {
+      "@type": "ListItem", 
+      "position": 2,
+      "name": "Статус kino.pub",
+      "item": "https://kinopubdown.ru/#status"
+    }
+  ]
+}
+</script>

@@ -1,0 +1,84 @@
+---
+
+---
+
+<header class="header">
+	<div class="container">
+		<div class="header-content">
+			<div class="logo">
+				<h1>🎬 KinoPubDown.ru</h1>
+				<p class="tagline">Мониторинг статуса Kino.pub</p>
+			</div>
+			<nav class="nav">
+				<a href="#status" class="nav-link">Статус</a>
+				<a href="#reports" class="nav-link">Отчеты</a>
+				<a href="#forum" class="nav-link">Форум</a>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<style>
+	.header {
+		background: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(20px);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		padding: 20px 0;
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+
+	.header-content {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+
+	.logo h1 {
+		color: white;
+		font-size: 28px;
+		font-weight: 700;
+		margin-bottom: 4px;
+	}
+
+	.tagline {
+		color: rgba(255, 255, 255, 0.8);
+		font-size: 14px;
+		font-weight: 400;
+	}
+
+	.nav {
+		display: flex;
+		gap: 24px;
+		align-items: center;
+	}
+
+	.nav-link {
+		color: rgba(255, 255, 255, 0.9);
+		text-decoration: none;
+		font-weight: 500;
+		padding: 8px 16px;
+		border-radius: 8px;
+		transition: all 0.3s ease;
+	}
+
+	.nav-link:hover {
+		background: rgba(255, 255, 255, 0.1);
+		color: white;
+		transform: translateY(-1px);
+	}
+
+	@media (max-width: 768px) {
+		.header-content {
+			text-align: center;
+		}
+		
+		.nav {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+</style>

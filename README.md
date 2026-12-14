@@ -1,4 +1,4 @@
-# KinoPubDown.ru - Мониторинг статуса Kino.pub
+# kinopubdown.kinohubhd.com - Мониторинг статуса Kino.pub
 
 🎬 Независимый сервис мониторинга статуса работы онлайн-кинотеатра kino.pub в режиме реального времени.
 
@@ -85,8 +85,8 @@ npm run preview
 ## 🌐 Альтернативные площадки
 
 При недоступности kino.pub рекомендуем:
-- [serialmood.ru](https://serialmood.ru)
-- [serialspace.ru](https://serialspace.ru)
+- [serialmood.ru](https://serialmood.cc)
+- [serialspace.ru](https://serialspace.cc)
 - [flcksbr.top](https://flcksbr.top/)
 - [m1.frkp.site](https://m1.frkp.site/)
 

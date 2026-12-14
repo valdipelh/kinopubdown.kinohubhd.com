@@ -85,8 +85,8 @@ npm run preview
 ## 🌐 Альтернативные площадки
 
 При недоступности kino.pub рекомендуем:
-- [serialmood.ru](https://serialmood.cc)
-- [serialspace.ru](https://serialspace.cc)
+- [serialmood.cc](https://serialmood.cc)
+- [serialspace.cc](https://serialspace.cc)
 - [flcksbr.top](https://flcksbr.top/)
 - [m1.frkp.site](https://m1.frkp.site/)
 
